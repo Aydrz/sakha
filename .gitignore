@@ -1,0 +1,11 @@
+# Local Sakha persona profiles (never commit personal personas)
+.sakha.local.md
+persona.local.md
+.sakha/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <title>Sakha GitHub Banner</title>
+  <rect width="1280" height="640" fill="#141019"/>
+  <rect x="36" y="36" width="1208" height="568" rx="28" fill="none" stroke="#2D2335" stroke-width="2"/>
+  <circle cx="1120" cy="120" r="240" fill="#6D214F" opacity="0.16"/>
+  <circle cx="180" cy="560" r="200" fill="#B5651D" opacity="0.12"/>
+  <g transform="translate(110, 192) scale(1.0)">
+    <path d="M50 218 A145 145 0 0 1 128 44 A165 165 0 0 0 94 218 Z" fill="#D982B5"/>
+    <path d="M126 218 A118 118 0 0 1 212 104 A132 132 0 0 0 170 218 Z" fill="#E59A4B"/>
+    <circle cx="180" cy="60" r="22" fill="#E59A4B"/>
+  </g>
+  <path d="M452.57 241.68 C446.58 228.16 435.93 224 423.95 224 C403.98 224 394 236.48 394 253.12 C394 269.76 402.65 277.04 421.29 282.24 C437.26 286.4 442.59 290.56 442.59 299.92 C442.59 309.28 435.93 313.44 423.95 313.44 C411.97 313.44 403.98 307.2 399.32 296.8 C396.66 300.96 394 305.12 392 309.28 C398.66 322.8 410.64 328 425.28 328 C446.58 328 458.56 315.52 458.56 297.84 C458.56 280.16 447.91 271.84 427.94 266.64 C413.3 262.48 408.64 259.36 408.64 251.04 C408.64 242.72 414.63 238.56 423.95 238.56 C433.93 238.56 440.59 243.76 445.25 253.12 C447.91 248.96 450.57 244.8 452.57 241.68 Z" fill="#FAF6F2"/>
+  <path d="M500.98 224 L523.87 224 L551.73 328 L533.34 328 L527.21 305.12 L497.64 305.12 L491.51 328 L473.12 328 Z M507.85 241.73 L517 241.73 L529.81 289.52 L495.04 289.52 Z" fill="#FAF6F2" fill-rule="evenodd"/>
+  <path d="M566.29 224 L583.97 224 L583.97 269.76 L629.73 224 L652.61 224 L604.77 271.84 L660.93 328 L635.97 328 L583.97 276 L583.97 328 L566.29 328 Z" fill="#FAF6F2"/>
+  <path d="M675.49 224 L693.17 224 L693.17 267.94 L728.53 267.94 L728.53 224 L746.21 224 L746.21 328 L728.53 328 L728.53 284.06 L693.17 284.06 L693.17 328 L675.49 328 Z" fill="#FAF6F2"/>
+  <path d="M788.63 224 L811.51 224 L839.38 328 L820.99 328 L814.86 305.12 L785.29 305.12 L779.16 328 L760.77 328 Z M795.5 241.73 L804.65 241.73 L817.46 289.52 L782.69 289.52 Z" fill="#FAF6F2" fill-rule="evenodd"/>
+  <text x="394" y="378" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="27" font-weight="500" fill="#E59A4B">Your AI Companion Skill: Name It, Shape Its Voice, Keep It Yours.</text>
+  <text x="394" y="422" font-family="Consolas, monospace" font-size="16" fill="#A699B0">Sanskrit: Sakhā (सखा) · First-Run Naming Ritual · Dual-Register Discipline · Open Source</text>
+</svg>
