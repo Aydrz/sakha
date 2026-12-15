@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated QA lint suite for the public Sakha v0.2.0 AI Companion Skill repository."""
+"""Automated QA lint suite for the public Sakha v0.10 AI Companion Skill repository."""
 import json
 import os
 import re
@@ -39,6 +39,7 @@ def main():
         "skills/sakha/references/persona-presets.md",
         "skills/sakha/references/profile-template.md",
         "skills/sakha/references/evolution-protocol.md",
+        "skills/sakha/scripts/transform_skill.py",
         "brand/BRAND.md",
         "brand/tokens.json",
         "brand/svg/sakha-symbol.svg",
@@ -71,12 +72,13 @@ def main():
         "<slug>.evolution.md",
         "USER.md",
         "Dual-Register Discipline",
+        "scripts/transform_skill.py",
         "/sakha rename",
         "/sakha evolve",
         "/sakha compact",
     ]:
         if req_phrase not in skill_text:
-            ok = fail(f"SKILL.md missing core v0.2.0 concept: {req_phrase}")
+            ok = fail(f"SKILL.md missing core v0.10 concept: {req_phrase}")
 
     gi = open(os.path.join(ROOT, ".gitignore"), encoding="utf-8").read()
     if ".sakha.local.md" not in gi:
@@ -110,7 +112,7 @@ def main():
                 ok = fail(f"Em-dash or en-dash found in {rel}")
 
     if ok:
-        print("[PASS] Sakha v0.2.0 Skill QA Lint: 0 failures, 0 privacy leaks, all living-soul assets verified.")
+        print("[PASS] Sakha v0.10 Skill QA Lint: 0 failures, 0 privacy leaks, all living-soul & self-renaming assets verified.")
         sys.exit(0)
     sys.exit(1)
 

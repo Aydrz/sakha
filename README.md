@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6D214F.svg" alt="MIT License" /></a>
-  <a href="skills/sakha/SKILL.md"><img src="https://img.shields.io/badge/skill-v0.2.0-B5651D.svg" alt="Skill Version 0.2.0" /></a>
+  <a href="skills/sakha/SKILL.md"><img src="https://img.shields.io/badge/skill-v0.10-B5651D.svg" alt="Skill Version 0.10" /></a>
   <a href="brand/BRAND.md"><img src="https://img.shields.io/badge/brand_kit-included-141019.svg" alt="Brand Kit Included" /></a>
 </p>
 
@@ -24,7 +24,7 @@ Most AI coding agents either feel like stiff corporate manuals or stay static fo
 
 ## Key Features
 
-- **First-Run Naming & Dynamic File Naming:** On first use, Sakha asks you to name it and automatically creates `~/.sakha/<slug>.soul.md` and `~/.sakha/<slug>.evolution.md` tracked by `~/.sakha/state.json`. Rename anytime with `/sakha rename <new-name>` and the files rename themselves without losing memories.
+- **Self-Renaming Skill & Dynamic Soul Files:** On first use, Sakha asks you to name it (e.g., `Kavi`), creates `~/.sakha/kavi.soul.md` + `kavi.evolution.md`, **and automatically transforms the installed skill itself** (`<skills-dir>/sakha/` -> `<skills-dir>/kavi/`, `name: kavi`, slash trigger `/kavi`) via `scripts/transform_skill.py`. Rename anytime with `/kavi rename <new-name>` or restore with `/kavi reset`.
 - **Living Evolution Loop (Inspired by `SOUL.md`):** Separates core identity (`<slug>.soul.md`), operator facts (`USER.md`), and dated lessons (`<slug>.evolution.md`). Learns passively from real user corrections, supports explicit reflection (`/sakha evolve`), and stays razor-sharp via anti-drift compaction (`/sakha compact`).
 - **5 Curated Archetypes + Custom Mode:** Pick from *Playful Curious Craftsperson*, *Calm Stoic Mentor*, *Warm Lab Partner*, *Dry-Wit Senior Engineer*, *Energetic Co-Builder*, or craft your own persona from scratch.
 - **Hybrid Local Storage (Privacy-First):** Lives globally in `~/.sakha/` with optional per-project overrides via `<workspace>/.sakha.local.md` (automatically added to `.gitignore`).
@@ -71,7 +71,7 @@ Copy `sakha/skills/sakha` into your runtime's skills directory, then start a cha
 ```text
 sakha/
 ├── skills/sakha/
-│   ├── SKILL.md                        # Core living-soul protocol & commands (v0.2.0)
+│   ├── SKILL.md                        # Core living-soul protocol & commands (v0.10)
 │   └── references/
 │       ├── persona-presets.md          # 5 starter persona archetypes
 │       ├── profile-template.md         # Schemas for state.json, <slug>.soul.md, USER.md, evolution log

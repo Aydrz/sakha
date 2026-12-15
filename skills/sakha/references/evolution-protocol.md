@@ -21,17 +21,19 @@ Optional workspace override (always gitignored):
 
 ---
 
-## 2. Dynamic Naming & Safe Rename (`/sakha rename <New Name>`)
+## 2. Dynamic Skill & Soul Renaming (`scripts/transform_skill.py`)
 
-When the user names or renames their companion:
+When the user names or renames their companion (first run OR `/<slug> rename <New Name>`):
 
 1. Generate a clean lowercase ASCII slug (`"Nova Kai"` -> `nova-kai`).
-2. Rename files atomically on disk:
-   - `~/.sakha/<old>.soul.md` -> `~/.sakha/<new>.soul.md`
-   - `~/.sakha/<old>.evolution.md` -> `~/.sakha/<new>.evolution.md`
+2. Run `python scripts/transform_skill.py --skills-dir "<runtime-skills-dir>" --old-slug "<old>" --new-name "<New Name>"` to execute atomically:
+   - Rename installed skill directory: `<skills-dir>/<old>/` -> `<skills-dir>/<new>/`
+   - Rewrite `SKILL.md` YAML frontmatter `name: <old>` -> `name: <new>` and all `/<old>` slash commands -> `/<new>`
+   - Rename local soul files: `~/.sakha/<old>.soul.md` -> `~/.sakha/<new>.soul.md` and `<old>.evolution.md` -> `<new>.evolution.md`
+   - Update `~/.sakha/state.json` (`active`, `skill_slug`, `skill_dir`, `soul_file`, `evolution_file`)
 3. Update `companion_name`, `slug`, and self-reference lines inside `<new>.soul.md`.
-4. Update `~/.sakha/state.json` to point to `<new>`.
-5. Append a 1-line rename milestone to `<new>.evolution.md` so all prior memories stay intact.
+4. Append a 1-line rename milestone to `<new>.evolution.md` so all prior memories stay intact.
+5. On `/<slug> reset`, run `transform_skill.py --skills-dir "<runtime-skills-dir>" --old-slug "<slug>" --reset` to restore the installed skill cleanly back to `sakha`.
 
 ---
 
