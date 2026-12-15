@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated QA lint suite for the public Sakha AI Companion Skill repository."""
+"""Automated QA lint suite for the public Sakha v0.2.0 AI Companion Skill repository."""
 import json
 import os
 import re
@@ -30,7 +30,6 @@ def fail(msg):
 def main():
     ok = True
 
-    # 1. Required files exist
     required = [
         "README.md",
         "LICENSE",
@@ -39,6 +38,7 @@ def main():
         "skills/sakha/SKILL.md",
         "skills/sakha/references/persona-presets.md",
         "skills/sakha/references/profile-template.md",
+        "skills/sakha/references/evolution-protocol.md",
         "brand/BRAND.md",
         "brand/tokens.json",
         "brand/svg/sakha-symbol.svg",
@@ -52,35 +52,42 @@ def main():
         "brand/banner/sakha-github-banner.png",
         "examples/01-first-run-naming-ritual.md",
         "examples/02-dual-register-coding-session.md",
+        "examples/03-living-evolution-and-rename.md",
     ]
     for rel in required:
         if not os.path.isfile(os.path.join(ROOT, rel)):
             ok = fail(f"Missing required file: {rel}")
 
-    # 2. Validate SKILL.md frontmatter & length
     skill_text = open(SKILL_MD, encoding="utf-8").read()
     lines = skill_text.splitlines()
     if len(lines) > 300:
         ok = fail(f"SKILL.md too long ({len(lines)} lines > 300)")
     if not re.match(r"^---\n.*?name:\s*sakha\b.*?description:\s*\".+?\".*?\n---", skill_text, re.S):
         ok = fail("SKILL.md missing valid YAML frontmatter (name: sakha + description)")
-    for req_phrase in ["First-Run Naming Ritual", "~/.sakha/persona.md", ".sakha.local.md", "Dual-Register Discipline", "/sakha edit", "/sakha reset"]:
+    for req_phrase in [
+        "First-Run Naming Ritual",
+        "~/.sakha/state.json",
+        "<slug>.soul.md",
+        "<slug>.evolution.md",
+        "USER.md",
+        "Dual-Register Discipline",
+        "/sakha rename",
+        "/sakha evolve",
+        "/sakha compact",
+    ]:
         if req_phrase not in skill_text:
-            ok = fail(f"SKILL.md missing core concept: {req_phrase}")
+            ok = fail(f"SKILL.md missing core v0.2.0 concept: {req_phrase}")
 
-    # 3. Validate .gitignore protects local persona files
     gi = open(os.path.join(ROOT, ".gitignore"), encoding="utf-8").read()
     if ".sakha.local.md" not in gi:
         ok = fail(".gitignore does not ignore .sakha.local.md")
 
-    # 4. Validate tokens.json
     try:
         tokens = json.load(open(os.path.join(ROOT, "brand", "tokens.json"), encoding="utf-8"))
         assert tokens["brand"] == "Sakha"
     except Exception as exc:
         ok = fail(f"Invalid brand/tokens.json: {exc}")
 
-    # 5. Scan ALL text files for privacy leaks, UTF-8 BOM, and em/en-dash clutter
     text_exts = {".md", ".yml", ".yaml", ".json", ".py", ".svg", ".txt"}
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__")]
@@ -103,7 +110,7 @@ def main():
                 ok = fail(f"Em-dash or en-dash found in {rel}")
 
     if ok:
-        print("[PASS] Sakha Skill QA Lint: 0 failures, 0 privacy leaks, all assets verified.")
+        print("[PASS] Sakha v0.2.0 Skill QA Lint: 0 failures, 0 privacy leaks, all living-soul assets verified.")
         sys.exit(0)
     sys.exit(1)
 

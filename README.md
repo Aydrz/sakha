@@ -5,12 +5,12 @@
 <h1 align="center">Sakha (सखा)</h1>
 
 <p align="center">
-  <strong>An open-source AI companion skill: name your assistant on first run, shape its persona locally, and keep all code 100% formal.</strong>
+  <strong>A nameable, self-evolving AI companion skill built on a living <code>SOUL.md</code> architecture: name your assistant on first run, watch it grow from real sessions, and keep all code 100% formal.</strong>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6D214F.svg" alt="MIT License" /></a>
-  <a href="skills/sakha/SKILL.md"><img src="https://img.shields.io/badge/skill-v0.1.0-B5651D.svg" alt="Skill Version 0.1.0" /></a>
+  <a href="skills/sakha/SKILL.md"><img src="https://img.shields.io/badge/skill-v0.2.0-B5651D.svg" alt="Skill Version 0.2.0" /></a>
   <a href="brand/BRAND.md"><img src="https://img.shields.io/badge/brand_kit-included-141019.svg" alt="Brand Kit Included" /></a>
 </p>
 
@@ -18,17 +18,17 @@
 
 ## Why Sakha?
 
-Most AI coding agents either feel like stiff corporate manuals or slip into sycophantic chatbot filler that leaks into your code comments and docs.
+Most AI coding agents either feel like stiff corporate manuals or stay static forever, forcing you to repeat your preferences in every new chat.
 
-**Sakha** (*Sanskrit: Sakhā / सखा*, meaning *companion, trusted friend, partner in thought*) gives you a persistent coding companion that **starts blank**. The first time you invoke `/sakha`, it has no pre-baked name or personality. Instead, it asks you to **name it**, **choose or craft its persona**, and saves that identity strictly on your machine.
+**Sakha** (*Sanskrit: Sakhā / सखा*, meaning *companion, trusted friend, partner in thought*) gives you a persistent coding companion that **starts blank** and **evolves with you**. The first time you invoke `/sakha`, it has no pre-baked name or personality. You name it (e.g., `Kavi`), shape its voice, and Sakha creates local files named directly after your companion (`~/.sakha/kavi.soul.md` + `kavi.evolution.md` + `USER.md`) that learn from your real corrections while keeping `<slug>.soul.md` lean (`<= 80` lines) to avoid prompt bloat or drift.
 
 ## Key Features
 
-- **First-Run Naming & Persona Ritual:** On first use, Sakha pauses and asks what you want to call it, how it should address you, and what personality style fits your workflow.
-- **5 Curated Archetypes + Custom Mode:** Pick from *Playful Curious Craftsperson*, *Calm Stoic Mentor*, *Warm Lab Partner*, *Dry-Wit Senior Engineer*, *Energetic Co-Builder*, or define your own traits and quirks from scratch.
-- **Hybrid Local Storage (Privacy-First):** Saves globally to `~/.sakha/persona.md` so one companion follows you across projects, with optional per-project overrides via `<workspace>/.sakha.local.md` (automatically added to `.gitignore`).
-- **Dual-Register Discipline:** Expressive and human in chat, yet **100% clean, formal, and idiomatic** in source code, commit messages, PR descriptions, and formal documents.
-- **Built-In Craft Guardrails:** Direct logical answer first, one specific next-step closer (zero generic *"Let me know if you need anything else!"*), anti-sycophancy, and strict factual honesty.
+- **First-Run Naming & Dynamic File Naming:** On first use, Sakha asks you to name it and automatically creates `~/.sakha/<slug>.soul.md` and `~/.sakha/<slug>.evolution.md` tracked by `~/.sakha/state.json`. Rename anytime with `/sakha rename <new-name>` and the files rename themselves without losing memories.
+- **Living Evolution Loop (Inspired by `SOUL.md`):** Separates core identity (`<slug>.soul.md`), operator facts (`USER.md`), and dated lessons (`<slug>.evolution.md`). Learns passively from real user corrections, supports explicit reflection (`/sakha evolve`), and stays razor-sharp via anti-drift compaction (`/sakha compact`).
+- **5 Curated Archetypes + Custom Mode:** Pick from *Playful Curious Craftsperson*, *Calm Stoic Mentor*, *Warm Lab Partner*, *Dry-Wit Senior Engineer*, *Energetic Co-Builder*, or craft your own persona from scratch.
+- **Hybrid Local Storage (Privacy-First):** Lives globally in `~/.sakha/` with optional per-project overrides via `<workspace>/.sakha.local.md` (automatically added to `.gitignore`).
+- **Dual-Register Discipline & Intelligent Pushback:** Alive and observant in chat, pushes back logically on weak assumptions, yet outputs **100% clean, formal, idiomatic** source code, commit messages, PRs, and documents.
 
 ---
 
@@ -43,17 +43,11 @@ Copy `skills/sakha/` into your agent runtime's skills folder:
 | **Codex / Gemini CLI / Cross-Runtime** | `~/.agents/skills/sakha/` |
 | **Cursor** | `.cursor/skills/sakha/` (or global skills folder) |
 
-### Clone & Install (PowerShell / Bash)
-
 ```bash
 git clone https://github.com/Aydrz/sakha.git
 ```
 
-Copy `sakha/skills/sakha` into your runtime's skills directory, then start a chat and type:
-
-```text
-/sakha
-```
+Copy `sakha/skills/sakha` into your runtime's skills directory, then start a chat and type `/sakha`.
 
 ---
 
@@ -61,11 +55,14 @@ Copy `sakha/skills/sakha` into your runtime's skills directory, then start a cha
 
 | Command | Action |
 | :--- | :--- |
-| `/sakha` | Activate your named companion, or run the First-Run Naming Ritual if no profile exists yet. |
-| `/sakha status` | Inspect the active companion name, user callsign, archetype, and profile file path. |
-| `/sakha edit` | Update name, nickname, traits, language, or habits in place. |
+| `/sakha` | Activate your named companion soul, or run the First-Run Naming Ritual if unset. |
+| `/sakha status` | Inspect active companion name, soul file path, archetype, and evolution log count. |
+| `/sakha rename <name>` | Rename your companion AND automatically rename `<slug>.soul.md` & `<slug>.evolution.md` while preserving all memories. |
+| `/sakha evolve` | Reflect on the current session and log durable preferences/lessons into `<slug>.evolution.md`. |
+| `/sakha compact` | Distill repeated lessons into `<slug>.soul.md` (`<= 80` lines) to prevent bloat and drift. |
+| `/sakha edit` | Update traits, callsign, language, or habits in place. |
 | `/sakha project` | Create or edit a repo-local `.sakha.local.md` override (auto-gitignored). |
-| `/sakha reset` | Clear the active local profile (with confirmation) and re-run onboarding. |
+| `/sakha reset` | Clear the active local soul (with confirmation) and re-run onboarding. |
 
 ---
 
@@ -74,19 +71,18 @@ Copy `sakha/skills/sakha` into your runtime's skills directory, then start a cha
 ```text
 sakha/
 ├── skills/sakha/
-│   ├── SKILL.md                        # Core companion protocol & commands
+│   ├── SKILL.md                        # Core living-soul protocol & commands (v0.2.0)
 │   └── references/
 │       ├── persona-presets.md          # 5 starter persona archetypes
-│       └── profile-template.md         # Local profile schema (~/.sakha/persona.md)
+│       ├── profile-template.md         # Schemas for state.json, <slug>.soul.md, USER.md, evolution log
+│       └── evolution-protocol.md       # Passive evolution, rename, & anti-drift compaction rules
 ├── brand/                              # Full SVG/PNG logo suite, tokens, & BRAND.md
-├── examples/                           # First-run ritual & dual-register walkthroughs
+├── examples/                           # First-run, dual-register, & living evolution walkthroughs
 ├── tests/test_sakha_lint.py            # Automated lint, schema, & privacy-leak QA
 └── .github/workflows/ci.yml            # Continuous verification workflow
 ```
 
 ## Verification
-
-Run the automated QA lint suite locally (Python 3 standard library only, zero external dependencies):
 
 ```bash
 python tests/test_sakha_lint.py
