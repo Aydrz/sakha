@@ -22,7 +22,7 @@
 <p>
   <a href="https://github.com/Aydrz/sakha/releases/tag/v0.10"><img src="https://img.shields.io/badge/Download-Sakha_v0.10_Skill_ZIP-6D214F?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="Download Sakha v0.10 Skill ZIP" /></a>
   &nbsp;
-  <a href="https://github.com/Aydrz/sakha/releases/download/v0.10/sakha-promo.mp4"><img src="https://img.shields.io/badge/Watch-Preview_MP4_(12s)-141019?style=for-the-badge" alt="Watch Sakha Preview Video" /></a>
+  <a href="https://github.com/Aydrz/sakha/releases/download/v0.10/sakha-promo.mp4"><img src="https://img.shields.io/badge/Watch-Preview_MP4_(16s)-141019?style=for-the-badge" alt="Watch Sakha Preview Video" /></a>
 </p>
 
 <p>
@@ -41,12 +41,12 @@
 
 <p align="center">
   <a href="https://github.com/Aydrz/sakha/releases/download/v0.10/sakha-promo.mp4">
-    <img src="docs/media/sakha-preview.gif" alt="Sakha v0.10 12-second animated walkthrough covering first-run naming, skill folder transform, and dual-register output" width="840" />
+    <img src="docs/media/sakha-preview.gif" alt="Sakha v0.10 16-second 1080p30 animated walkthrough covering first-run naming, multi-runtime self-rename, anti-poisoning evolution, and dual-register output" width="840" />
   </a>
 </p>
 
 <p align="center">
-  <sub>12-second animated walkthrough (800x450 GIF). Click to open or download the <a href="https://github.com/Aydrz/sakha/releases/download/v0.10/sakha-promo.mp4">720p MP4</a> from <a href="https://github.com/Aydrz/sakha/releases/tag/v0.10">Release v0.10</a>.</sub>
+  <sub>16-second animated walkthrough (800x450 GIF, 0.80 MB). Click to open or download the <a href="https://github.com/Aydrz/sakha/releases/download/v0.10/sakha-promo.mp4">1080p HD MP4 with audio (1.94 MB)</a> from <a href="https://github.com/Aydrz/sakha/releases/tag/v0.10">Release v0.10</a>.</sub>
 </p>
 
 ## Why Sakha
@@ -111,7 +111,7 @@ After naming your companion, replace `/sakha` with its new slash trigger (for ex
 sakha/
 ├── .github/workflows/ci.yml            # Automated verification workflow
 ├── brand/                              # Cahaya Kawan SVG/PNG suite, banner, tokens, & BRAND.md
-├── docs/media/                         # Animated preview GIF & 720p MP4 walkthrough
+├── docs/media/                         # Animated preview GIF & 1080p HD MP4 walkthrough
 ├── examples/                           # First-run, dual-register, & living evolution walkthroughs
 ├── skills/sakha/
 │   ├── SKILL.md                        # Core living-soul protocol & commands (v0.10)
