@@ -3,7 +3,10 @@
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL_MD = os.path.join(ROOT, "skills", "sakha", "SKILL.md")
@@ -72,6 +75,7 @@ def main():
         "<slug>.evolution.md",
         "USER.md",
         "Dual-Register Discipline",
+        "Anti-Poisoning Provenance Lock",
         "scripts/transform_skill.py",
         "/sakha rename",
         "/sakha evolve",
@@ -111,8 +115,82 @@ def main():
             if ext in {".md", ".svg"} and ("\u2014" in text or "\u2013" in text):
                 ok = fail(f"Em-dash or en-dash found in {rel}")
 
+    # Functional test of transform_skill.py (first-run rename, multi-runtime sync, TARGET_CONFLICT guard, reset)
+    script_path = os.path.join(ROOT, "skills", "sakha", "scripts", "transform_skill.py")
+    with tempfile.TemporaryDirectory() as td:
+        rt1 = os.path.join(td, "rt1")
+        rt2 = os.path.join(td, "rt2")
+        sakha_home = os.path.join(td, ".sakha")
+        shutil.copytree(os.path.join(ROOT, "skills", "sakha"), os.path.join(rt1, "sakha"))
+
+        # 1. Conflict refusal test: foreign unmanaged folder 'kavi' in rt2 must abort cleanly
+        foreign_kavi = os.path.join(rt2, "kavi")
+        os.makedirs(foreign_kavi)
+        with open(os.path.join(foreign_kavi, "SKILL.md"), "w", encoding="utf-8") as fh:
+            fh.write("---\nname: kavi\ndescription: foreign skill\n---\n# Unrelated Skill\n")
+
+        p_conf = subprocess.run(
+            [
+                sys.executable, script_path,
+                "--skills-dir", rt1,
+                "--sakha-home", sakha_home,
+                "--old-slug", "sakha",
+                "--new-name", "Kavi",
+                "--also-sync-dirs", rt2,
+                "--json",
+            ],
+            capture_output=True, text=True,
+        )
+        if p_conf.returncode == 0:
+            ok = fail("transform_skill.py did not refuse unmanaged TARGET_CONFLICT in extra runtime dir")
+        else:
+            err_j = json.loads(p_conf.stderr)
+            if err_j.get("code") != "TARGET_CONFLICT":
+                ok = fail(f"Expected TARGET_CONFLICT, got: {err_j}")
+            if not os.path.isdir(os.path.join(rt1, "sakha")):
+                ok = fail("Primary folder was mutated despite TARGET_CONFLICT")
+
+        # 2. Clean multi-runtime transform sakha -> tara
+        p_ok = subprocess.run(
+            [
+                sys.executable, script_path,
+                "--skills-dir", rt1,
+                "--sakha-home", sakha_home,
+                "--old-slug", "sakha",
+                "--new-name", "Tara",
+                "--also-sync-dirs", rt2,
+                "--json",
+            ],
+            capture_output=True, text=True,
+        )
+        if p_ok.returncode != 0:
+            ok = fail(f"transform_skill.py failed on clean transform: {p_ok.stderr}")
+        else:
+            out_j = json.loads(p_ok.stdout)
+            if not out_j.get("ok") or out_j.get("new_slug") != "tara" or len(out_j.get("synced_dirs", [])) != 2:
+                ok = fail(f"Unexpected transform output: {out_j}")
+            if not os.path.isfile(os.path.join(rt1, "tara", ".sakha-managed.json")):
+                ok = fail("Missing .sakha-managed.json stamp after transform")
+            if not os.path.isfile(os.path.join(rt2, "tara", "SKILL.md")):
+                ok = fail("Extra runtime dir missing synced tara/SKILL.md")
+
+        # 3. Clean reset tara -> sakha
+        p_rst = subprocess.run(
+            [
+                sys.executable, script_path,
+                "--skills-dir", rt1,
+                "--sakha-home", sakha_home,
+                "--old-slug", "tara",
+                "--reset",
+                "--json",
+            ],
+            capture_output=True, text=True,
+        )
+        if p_rst.returncode != 0 or not os.path.isfile(os.path.join(rt1, "sakha", "SKILL.md")):
+            ok = fail(f"transform_skill.py --reset failed: {p_rst.stderr}")
+
     if ok:
-        print("[PASS] Sakha v0.10 Skill QA Lint: 0 failures, 0 privacy leaks, all living-soul & self-renaming assets verified.")
+        print("[PASS] Sakha v0.10 Skill QA Lint + Functional Transform Tests: 0 failures, 0 privacy leaks.")
         sys.exit(0)
     sys.exit(1)
 
